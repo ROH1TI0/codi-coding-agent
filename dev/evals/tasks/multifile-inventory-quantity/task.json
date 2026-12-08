@@ -1,0 +1,8 @@
+{
+  "id": "multifile-inventory-quantity",
+  "category": "multifile",
+  "prompt": "total_value(load_items(csv_text)) crashes with a TypeError. Find the root cause in the inventory package and fix it there.",
+  "editable": [
+    "inventory/*.py"
+  ]
+}

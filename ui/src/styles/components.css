@@ -1,0 +1,196 @@
+/* Connection dialog, folder browser, workspace tree and connect form. */
+.settings-dialog {
+  width: min(520px, 94vw);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: var(--space-5);
+  background: var(--surface);
+  color: var(--text);
+}
+.settings-dialog::backdrop {
+  background: rgb(0 0 0 / 35%);
+}
+.dialog-heading,
+.field-heading,
+.folder-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.dialog-heading h2 {
+  font-size: var(--fs-lg);
+}
+.field-heading label {
+  margin-bottom: var(--space-1);
+}
+.dialog-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: var(--space-3);
+  margin-top: var(--space-5);
+}
+.configured {
+  font-size: var(--fs-xs);
+  color: var(--success);
+  font-weight: 500;
+  margin-left: var(--space-1);
+}
+.advanced {
+  margin-top: var(--space-3);
+  font-size: var(--fs-sm);
+}
+.advanced summary {
+  cursor: pointer;
+  color: var(--text-muted);
+}
+.folder-input {
+  display: flex;
+  gap: var(--space-2);
+}
+.folder-browser {
+  margin-top: var(--space-3);
+  padding: var(--space-3);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  background: var(--surface-muted);
+}
+.folder-path {
+  font-family: var(--font-mono);
+  font-size: var(--fs-xs);
+  color: var(--text-muted);
+  word-break: break-all;
+}
+.folder-list {
+  max-height: 220px;
+  overflow: auto;
+  display: flex;
+  flex-direction: column;
+}
+.folder-list button,
+.recents button {
+  display: flex;
+  justify-content: space-between;
+  border: 0;
+  background: none;
+  text-align: left;
+  padding: 6px var(--space-2);
+  border-radius: var(--radius-sm);
+  font-size: var(--fs-sm);
+}
+.folder-list button:hover,
+.recents button:hover {
+  background: var(--surface-sunken);
+}
+.recents {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1);
+  margin-top: var(--space-2);
+}
+.use-folder {
+  margin-top: var(--space-3);
+  width: 100%;
+}
+
+/* ---------- Workspace tree (sidebar) ---------- */
+.tree-scroll {
+  flex: 1;
+  overflow: auto;
+  padding: 0 var(--space-2) var(--space-2);
+}
+.tree-entry {
+  display: flex;
+  font-size: var(--fs-sm);
+  border-radius: var(--radius-sm);
+}
+.tree-entry:hover {
+  background: var(--surface-sunken);
+}
+.tree-folder,
+.tree-file {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  width: 100%;
+  min-width: 0;
+  padding: 3px var(--space-1);
+  border: 0;
+  background: none;
+  text-align: left;
+  color: var(--text-secondary);
+}
+.tree-file {
+  padding-left: 21px;
+}
+.tree-arrow {
+  color: var(--text-muted);
+  flex-shrink: 0;
+  transition: transform 0.12s;
+}
+.tree-arrow.open {
+  transform: rotate(90deg);
+}
+.tree-icon {
+  color: var(--text-muted);
+  flex-shrink: 0;
+}
+.tree-name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.tree-entry.protected .tree-name {
+  color: var(--text-muted);
+}
+.lock-marker {
+  color: var(--warning);
+  flex-shrink: 0;
+}
+.tree-message,
+.tree-more {
+  font-size: var(--fs-xs);
+  color: var(--text-muted);
+  margin: 2px 0;
+}
+.tree-more {
+  border: 0;
+  background: none;
+  color: var(--accent);
+}
+.tree-footer {
+  white-space: nowrap;
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+  margin: 0;
+  padding: var(--space-1) var(--space-4) var(--space-2);
+  font-size: var(--fs-xs);
+  color: var(--text-muted);
+}
+.live-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--border-strong);
+}
+.live-dot.on {
+  background: var(--success);
+}
+
+/* ---------- Connect form ---------- */
+.connect-card {
+  width: min(380px, 92vw);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: var(--space-6);
+  display: flex;
+  flex-direction: column;
+}
+.connect-card h1 {
+  font-size: var(--fs-xl);
+  margin: var(--space-3) 0 var(--space-2);
+}
+.connect-card button {
+  margin-top: var(--space-4);
+}

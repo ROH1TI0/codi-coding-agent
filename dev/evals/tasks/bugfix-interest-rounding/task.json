@@ -1,0 +1,8 @@
+{
+  "id": "bugfix-interest-rounding",
+  "category": "bugfix",
+  "prompt": "add_interest() in interest.py rounds money incorrectly for some balances: add_interest('2.675', '0', 0) returns '2.67' instead of '2.68'. Money must round half-up to cents. Fix it.",
+  "editable": [
+    "interest.py"
+  ]
+}

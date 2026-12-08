@@ -1,0 +1,8 @@
+{
+  "id": "multifile-router-decode",
+  "category": "multifile",
+  "prompt": "dispatch('/users/Ana%20Ruiz') returns 'Hello, Ana%20Ruiz' instead of 'Hello, Ana Ruiz'. Path parameters should be URL-decoded. Fix it in the router package.",
+  "editable": [
+    "router/*.py"
+  ]
+}

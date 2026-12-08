@@ -1,0 +1,8 @@
+{
+  "id": "bugfix-slugify-dashes",
+  "category": "bugfix",
+  "prompt": "slugify('Hello, World!') returns 'hello--world-' but should return 'hello-world'. Fix slug.py so runs of separators collapse into one dash and there are no leading or trailing dashes.",
+  "editable": [
+    "slug.py"
+  ]
+}

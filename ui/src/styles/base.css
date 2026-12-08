@@ -1,0 +1,278 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+html,
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-sans);
+  font-size: var(--fs-md);
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+button,
+input,
+textarea,
+select {
+  font: inherit;
+  color: inherit;
+}
+button {
+  cursor: pointer;
+}
+button:disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+:focus-visible {
+  outline: none;
+  box-shadow: var(--focus);
+  border-radius: var(--radius-sm);
+}
+code,
+pre {
+  font-family: var(--font-mono);
+}
+h1,
+h2,
+h3 {
+  margin: 0;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+.help {
+  color: var(--text-muted);
+  font-size: var(--fs-sm);
+  margin: var(--space-1) 0;
+}
+.note {
+  background: var(--info-soft);
+  color: var(--info);
+  border-radius: var(--radius-md);
+  padding: var(--space-2) var(--space-3);
+  font-size: var(--fs-sm);
+  margin: 0 0 var(--space-4);
+}
+.error {
+  color: var(--danger);
+  font-size: var(--fs-sm);
+}
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+/* ---------- Buttons ---------- */
+.button,
+button.primary,
+button.secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  min-height: 34px;
+  padding: 0 var(--space-4);
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-strong);
+  background: var(--surface);
+  font-size: var(--fs-sm);
+  font-weight: 500;
+  transition: background 0.12s;
+}
+.button.primary,
+button.primary {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--on-accent);
+}
+.button.primary:hover:not(:disabled),
+button.primary:hover:not(:disabled) {
+  background: var(--accent-hover);
+}
+.button.secondary:hover:not(:disabled),
+button.secondary:hover:not(:disabled) {
+  background: var(--surface-sunken);
+}
+.button.small {
+  min-height: 28px;
+  padding: 0 var(--space-3);
+  font-size: var(--fs-xs);
+}
+.button.icon-only {
+  width: 34px;
+  padding: 0;
+}
+.text-button,
+.inline-button {
+  border: 0;
+  background: none;
+  padding: 0;
+  color: var(--accent);
+  font-size: var(--fs-sm);
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+}
+.text-button:hover:not(:disabled) {
+  text-decoration: underline;
+}
+.icon-button,
+button.icon {
+  display: inline-grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: none;
+  color: var(--text-secondary);
+  font-size: var(--fs-lg);
+}
+.icon-button:hover:not(:disabled),
+button.icon:hover {
+  background: var(--surface-sunken);
+  color: var(--text);
+}
+.chip {
+  border: 1px solid var(--border);
+  background: var(--surface);
+  border-radius: var(--radius-full);
+  padding: 6px var(--space-3);
+  font-size: var(--fs-sm);
+  color: var(--text-secondary);
+}
+.chip:hover {
+  border-color: var(--border-strong);
+  color: var(--text);
+}
+
+/* ---------- Inputs ---------- */
+input[type="text"],
+input[type="password"],
+input[type="url"],
+input[type="search"],
+input:not([type]),
+select,
+textarea {
+  width: 100%;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-md);
+  background: var(--surface);
+  padding: var(--space-2) var(--space-3);
+  font-size: var(--fs-sm);
+}
+input:focus,
+select:focus,
+textarea:focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: var(--focus);
+}
+label {
+  display: block;
+  font-size: var(--fs-sm);
+  font-weight: 500;
+  margin: var(--space-3) 0 var(--space-1);
+}
+
+/* ---------- Badges, pills, dots ---------- */
+.badge {
+  display: inline-block;
+  font-size: var(--fs-xs);
+  font-weight: 500;
+  padding: 1px var(--space-2);
+  border-radius: var(--radius-full);
+  background: var(--surface-sunken);
+  color: var(--text-secondary);
+}
+.badge.good {
+  background: var(--success-soft);
+  color: var(--success);
+}
+.badge.bad {
+  background: var(--danger-soft);
+  color: var(--danger);
+}
+.badge.warn {
+  background: var(--warning-soft);
+  color: var(--warning);
+}
+.status-pill {
+  flex-shrink: 0;
+  font-size: var(--fs-xs);
+  font-weight: 500;
+  padding: 3px 10px;
+  border-radius: var(--radius-full);
+  background: var(--surface-sunken);
+  color: var(--text-secondary);
+}
+.status-pill.running,
+.status-pill.cancelling {
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+.status-pill.waiting_approval {
+  background: var(--warning-soft);
+  color: var(--warning);
+}
+.status-pill.completed {
+  background: var(--success-soft);
+  color: var(--success);
+}
+.status-pill.failed,
+.status-pill.timed_out,
+.status-pill.interrupted,
+.status-pill.budget_exhausted {
+  background: var(--danger-soft);
+  color: var(--danger);
+}
+.status-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  background: var(--border-strong);
+  margin-top: 6px;
+}
+.status-dot.running,
+.status-dot.cancelling {
+  background: var(--accent);
+  animation: pulse 1.2s ease-in-out infinite;
+}
+.status-dot.waiting_approval {
+  background: var(--warning);
+}
+.status-dot.completed {
+  background: var(--success);
+}
+.status-dot.failed,
+.status-dot.timed_out,
+.status-dot.interrupted {
+  background: var(--danger);
+}
+@keyframes pulse {
+  50% {
+    opacity: 0.35;
+  }
+}
+.spin {
+  animation: spin 0.9s linear infinite;
+}
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "id": "refactor-point-dataclass",
+  "category": "refactor",
+  "prompt": "Convert Point in geometry.py into a frozen dataclass. Keep its behavior (constructor, equality, repr and distance_to) and make it hashable.",
+  "editable": [
+    "geometry.py"
+  ]
+}

@@ -1,0 +1,8 @@
+{
+  "id": "tests-parse-duration",
+  "category": "write-tests",
+  "prompt": "Write pytest tests for parse_duration() in tests/test_durations.py. It turns strings like '2h', '45m', '1h30m' and '1h2m3s' into seconds and raises ValueError for empty or malformed input. Do not change durations.py.",
+  "editable": [
+    "tests/*.py"
+  ]
+}

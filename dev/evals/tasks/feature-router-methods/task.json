@@ -1,0 +1,8 @@
+{
+  "id": "feature-router-methods",
+  "category": "feature",
+  "prompt": "Add HTTP method support to Router in router.py: add(path, handler, methods=('GET',)) and dispatch(path, method='GET'). Return (404, 'Not Found') when no route has the path, (405, 'Method Not Allowed') when the path exists but not for that method, and (200, handler()) otherwise. Method names are case-insensitive, and existing calls without methods must keep working.",
+  "editable": [
+    "router.py"
+  ]
+}

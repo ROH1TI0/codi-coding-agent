@@ -1,0 +1,8 @@
+{
+  "id": "bugfix-fahrenheit",
+  "category": "bugfix",
+  "prompt": "fahrenheit_to_celsius(212) should be 100 but returns a different number. Fix temperature.py.",
+  "editable": [
+    "temperature.py"
+  ]
+}

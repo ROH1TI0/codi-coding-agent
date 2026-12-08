@@ -1,0 +1,8 @@
+{
+  "id": "feature-lru-stats",
+  "category": "feature",
+  "prompt": "Add hit/miss tracking to LRUCache in lru.py: every get() counts as a hit or a miss, and a new stats() method returns {'hits': ..., 'misses': ..., 'size': ..., 'capacity': ...}.",
+  "editable": [
+    "lru.py"
+  ]
+}

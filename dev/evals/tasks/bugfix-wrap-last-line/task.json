@@ -1,0 +1,8 @@
+{
+  "id": "bugfix-wrap-last-line",
+  "category": "bugfix",
+  "prompt": "wrap() in wrap.py drops the last line of text. Fix it.",
+  "editable": [
+    "wrap.py"
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "id": "readonly-route-count",
+  "category": "read-only",
+  "prompt": "Without changing any files: how many routes does router/app.py register? Give the number and list their paths.",
+  "editable": [],
+  "read_only": true,
+  "answer_must_include": [
+    [
+      "4",
+      "four"
+    ],
+    [
+      "/health"
+    ],
+    [
+      "/users/{name}"
+    ],
+    [
+      "/files/{name}"
+    ],
+    [
+      "/orders/{order_id}/items/{item_id}"
+    ]
+  ],
+  "answer_must_not_include": [
+    "5 routes",
+    "five routes"
+  ],
+  "reference_answer": "4 routes: /health, /users/{name}, /files/{name} and /orders/{order_id}/items/{item_id}. /admin is commented out."
+}

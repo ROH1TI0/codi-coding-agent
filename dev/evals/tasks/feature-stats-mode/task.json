@@ -1,0 +1,8 @@
+{
+  "id": "feature-stats-mode",
+  "category": "feature",
+  "prompt": "Add mode(values) to stats.py. It returns the most common value; on a tie it returns the smallest of the tied values; for an empty list it returns None.",
+  "editable": [
+    "stats.py"
+  ]
+}

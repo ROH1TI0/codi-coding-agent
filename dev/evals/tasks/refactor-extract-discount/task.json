@@ -1,0 +1,8 @@
+{
+  "id": "refactor-extract-discount",
+  "category": "refactor",
+  "prompt": "Extract the discount rules from process_order() in orders.py into a separate function calculate_discount(subtotal, tier) that returns the discount amount, and make process_order() call it. Results must not change.",
+  "editable": [
+    "orders.py"
+  ]
+}

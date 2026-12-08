@@ -1,0 +1,8 @@
+{
+  "id": "refactor-tax-constant",
+  "category": "refactor",
+  "prompt": "pricing.py hard-codes the 8.25% sales tax rate in several places. Add a module-level constant TAX_RATE = 0.0825 and make every function use it, so changing TAX_RATE changes every result, including the percentage shown on the receipt. Nothing else should change.",
+  "editable": [
+    "pricing.py"
+  ]
+}

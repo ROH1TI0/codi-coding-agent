@@ -1,0 +1,8 @@
+{
+  "id": "feature-slug-max-length",
+  "category": "feature",
+  "prompt": "Add an optional max_length parameter to slugify() in slug.py. When given, shorten the slug to at most max_length characters, cutting at a dash so no word is split and there is no trailing dash. If the first word alone is longer than max_length, cut that word to max_length.",
+  "editable": [
+    "slug.py"
+  ]
+}

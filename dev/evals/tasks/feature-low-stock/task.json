@@ -1,0 +1,8 @@
+{
+  "id": "feature-low-stock",
+  "category": "feature",
+  "prompt": "Add Store.low_stock(threshold) in store.py. It returns a list of (name, quantity) tuples for items whose quantity is strictly below threshold, sorted by quantity ascending and then by name.",
+  "editable": [
+    "store.py"
+  ]
+}

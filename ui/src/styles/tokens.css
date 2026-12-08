@@ -1,0 +1,64 @@
+/* Design tokens. Every color, size and radius in the UI comes from here. */
+:root {
+  color-scheme: light only;
+  --font-sans: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: ui-monospace, "SF Mono", "JetBrains Mono", Menlo, Consolas, monospace;
+
+  --fs-xs: 12px;
+  --fs-sm: 13px;
+  --fs-md: 14px;
+  --fs-lg: 16px;
+  --fs-xl: 20px;
+  --fs-2xl: 24px;
+
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+
+  --radius-sm: 6px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --radius-full: 999px;
+
+  --sidebar-width: 256px;
+  --panel-width: 380px;
+
+  /* Surfaces: white page and panels, neutral grays for code, hovers and wells */
+  --bg: #ffffff;
+  --surface: #ffffff;
+  --surface-muted: #f7f7f8;
+  --surface-sunken: #f0f1f3;
+  --border: #e5e7eb;
+  --border-strong: #d1d5db;
+
+  /* Text (all pass WCAG AA on white) */
+  --text: #1f2328;
+  --text-secondary: #4b5563;
+  --text-muted: #5f6571;
+
+  /* Brand and states */
+  --accent: #3d6230;
+  --accent-hover: #314f27;
+  --accent-soft: #e6eedb;
+  --selected: #eef0f2; /* neutral highlight for the selected item in lists */
+  --on-accent: #ffffff;
+  --success: #1e6a29;
+  --success-soft: #e4f3df;
+  --danger: #a12f29;
+  --danger-soft: #fbeae9;
+  --warning: #7a5a0f;
+  --warning-soft: #fbf0d6;
+  --warning-border: #e8d3a0;
+  --info: #2c5378;
+  --info-soft: #e7eef6;
+
+  --diff-add-bg: #e7f5e1;
+  --diff-remove-bg: #fbe9e8;
+  --diff-hunk-bg: #eef2f7;
+  --focus: 0 0 0 3px rgb(61 98 48 / 28%);
+  --shadow-panel: -8px 0 24px rgb(17 24 39 / 10%);
+}

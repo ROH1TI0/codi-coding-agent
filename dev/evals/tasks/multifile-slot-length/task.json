@@ -1,0 +1,8 @@
+{
+  "id": "multifile-slot-length",
+  "category": "multifile",
+  "prompt": "day_slots() in the clinic package returns no slots for a normal 9:00-17:00 day. Fix it.",
+  "editable": [
+    "clinic/*.py"
+  ]
+}

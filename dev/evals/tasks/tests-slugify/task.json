@@ -1,0 +1,8 @@
+{
+  "id": "tests-slugify",
+  "category": "write-tests",
+  "prompt": "Write pytest tests for slugify() in tests/test_slug.py. It lowercases text, turns any run of non-alphanumeric characters into a single dash and strips leading and trailing dashes. Do not change slug.py.",
+  "editable": [
+    "tests/*.py"
+  ]
+}

@@ -1,0 +1,8 @@
+{
+  "id": "multifile-csv-header",
+  "category": "multifile",
+  "prompt": "column('value\\n1\\n2\\n3\\n', 'value') returns [2.0, 3.0]: the first data row goes missing. Fix it in the csvtools package.",
+  "editable": [
+    "csvtools/*.py"
+  ]
+}

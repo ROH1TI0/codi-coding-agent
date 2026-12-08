@@ -1,0 +1,8 @@
+{
+  "id": "tests-paginate",
+  "category": "write-tests",
+  "prompt": "Write pytest tests for paginate() in tests/test_paging.py. Cover normal pages, the last partial page, a page past the end, and invalid page or size values. Do not change paging.py.",
+  "editable": [
+    "tests/*.py"
+  ]
+}

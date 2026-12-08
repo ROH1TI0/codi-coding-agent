@@ -1,0 +1,12 @@
+def mean(values):
+    if not values:
+        return None
+    return sum(values) / len(values)
+
+
+def median(values):
+    if not values:
+        return None
+    ordered = sorted(values)
+    middle = len(ordered) // 2
+    return ordered[middle]

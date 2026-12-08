@@ -1,0 +1,51 @@
+name: codi-simple
+services:
+  codi:
+    build: .
+    image: codi-simple:local
+    restart: unless-stopped
+    ports: ["127.0.0.1:${CODI_PORT:-8001}:8000"]
+    env_file: .env
+    user: "${LOCAL_UID:-10001}:${LOCAL_GID:-10001}"
+    environment:
+      CODI_LOCAL_ACCESS: ${CODI_LOCAL_ACCESS:-true}
+      CODI_DATA_DIR: /data
+      CODI_WORKSPACE: /workspaces/${CODI_PROJECT_NAME:-Calculator}
+      CODI_WORKSPACES_ROOT: /workspaces/${CODI_PROJECT_NAME:-Calculator}
+      CODI_HOST_PROJECT: ${CODI_PROJECT_DIR:-./Calculator}
+      CODI_RUNNER_URL: http://runner:9000
+      CODI_OLLAMA_BASE_URL: ${CODI_OLLAMA_BASE_URL:-http://host.docker.internal:11434}
+    volumes:
+      - ./.codi:/data
+      - type: bind
+        source: ${CODI_PROJECT_DIR:-./Calculator}
+        target: /workspaces/${CODI_PROJECT_NAME:-Calculator}
+        bind:
+          create_host_path: false
+    extra_hosts: ["host.docker.internal:host-gateway"]
+    networks: [default, execution]
+    depends_on: [runner]
+    read_only: true
+    tmpfs: [/tmp]
+    security_opt: ["no-new-privileges:true"]
+    cap_drop: [ALL]
+  runner:
+    build:
+      context: .
+      dockerfile: Dockerfile.runner
+    image: codi-simple-runner:local
+    restart: unless-stopped
+    environment:
+      CODI_RUNNER_TOKEN: ${CODI_RUNNER_TOKEN:?Run ./scripts/start.sh first}
+    networks: [execution]
+    dns: [127.0.0.1]
+    read_only: true
+    tmpfs: ["/tmp:rw,nosuid,size=128m,mode=1777"]
+    mem_limit: 768m
+    cpus: 1
+    pids_limit: 128
+    security_opt: ["no-new-privileges:true"]
+    cap_drop: [ALL]
+networks:
+  execution:
+    internal: true

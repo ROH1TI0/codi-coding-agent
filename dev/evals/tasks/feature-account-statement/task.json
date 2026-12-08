@@ -1,0 +1,8 @@
+{
+  "id": "feature-account-statement",
+  "category": "feature",
+  "prompt": "Add Account.statement() in account.py. It returns one string per transaction, in the order recorded, formatted like '2026-01-05  +100.00  1100.00': the ISO date, two spaces, the signed amount with 2 decimals, two spaces, then the running balance with 2 decimals.",
+  "editable": [
+    "account.py"
+  ]
+}

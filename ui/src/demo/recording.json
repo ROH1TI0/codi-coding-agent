@@ -1,0 +1,761 @@
+{
+  "scenarios": [
+    {
+      "id": "fix-divide",
+      "prompt": "Fix the crash when dividing by zero and add a regression test",
+      "run": {
+        "id": "406e1d7498644498881649570a7509b7",
+        "prompt": "Fix the crash when dividing by zero and add a regression test",
+        "context": {
+          "provider": "ollama",
+          "model": "qwen3.5:4b",
+          "workspace": "/workspaces/Calculator",
+          "host_project": null,
+          "base_url": null,
+          "ollama_base_url": "http://localhost:11434"
+        },
+        "status": "completed",
+        "result": "Fixed division by zero in `pkg/calculator.py`: `_apply_operator` now raises `ValueError(\"division by zero\")` instead of crashing.\n\n- Added `test_division.py`: a regression test plus a check that normal division still works.\n- Ran the whole suite in the sandbox: all 11 tests passed.",
+        "error": "",
+        "created": 1796694245.305395,
+        "sensitive": false,
+        "active_seconds": 0.586683617999995,
+        "undone": false,
+        "changes": [
+          {
+            "path": "pkg/calculator.py",
+            "created": false
+          },
+          {
+            "path": "test_division.py",
+            "created": true
+          }
+        ],
+        "undoable": true
+      },
+      "events": [
+        {
+          "seq": 1,
+          "kind": "model",
+          "payload": {
+            "content": "I'll start with the project layout.",
+            "usage": {},
+            "context": {
+              "estimated_input_tokens": 1774,
+              "context_trimmed": false,
+              "estimate_scale": 1.0
+            }
+          }
+        },
+        {
+          "seq": 2,
+          "kind": "tool",
+          "payload": {
+            "name": "list_files",
+            "args": {
+              "directory": "."
+            },
+            "output": "main.py\npkg/\npytest.ini\ntest.py\n[Protected entries omitted. Request a specific file only if required.]",
+            "sensitive": false,
+            "error": false,
+            "duration_ms": 3.7416640000174084
+          }
+        },
+        {
+          "seq": 3,
+          "kind": "model",
+          "payload": {
+            "content": "",
+            "usage": {},
+            "context": {
+              "estimated_input_tokens": 1881,
+              "context_trimmed": false,
+              "estimate_scale": 1.0
+            }
+          }
+        },
+        {
+          "seq": 4,
+          "kind": "tool",
+          "payload": {
+            "name": "read_file",
+            "args": {
+              "path": "pkg/calculator.py"
+            },
+            "output": "1: \n2: from collections.abc import Callable\n3: \n4: class Calculator:\n5:     def __init__(self) -> None:\n6:         self.operators: dict[str, Callable[[float, float], float]] = {\n7:             \"+\": lambda a, b: a + b,\n8:             \"-\": lambda a, b: a - b,\n9:             \"*\": lambda a, b: a * b,\n10:             \"/\": lambda a, b: a / b,\n11:         }\n12:         self.precedence: dict[str, int] = {\n13:             \"+\": 1,\n14:             \"-\": 1,\n15:             \"*\": 2,\n16:             \"/\": 2,\n17:         }\n18: \n19:     def evaluate(self, expression: str) -> float | None:\n20:         if not expression or expression.isspace():\n21:             return None\n22:         tokens = expression.strip().split()\n23:         return self._evaluate_infix(tokens)\n24: \n25:     def _evaluate_infix(self, tokens: list[str]) -> float:\n26:         values: list[float] = []\n27:         operators: list[str] = []\n28: \n29:         for token in tokens:\n30:             if token in self.operators:\n31:                 while (\n32:                     operators\n33:                     and operators[-1] in self.operators\n34:                     and self.precedence[operators[-1]] >= self.precedence[token]\n35:                 ):\n36:                     self._apply_operator(operators, values)\n37:                 operators.append(token)\n38:             else:\n39:                 try:\n40:                     values.append(float(token))\n41:                 except ValueError:\n42:                     raise ValueError(f\"invalid token: {token}\")\n43: \n44:         while operators:\n45:             self._apply_operator(operators, values)\n46: \n47:         if len(values) != 1:\n48:             raise ValueError(\"invalid expression\")\n49: \n50:         return values[0]\n51: \n52:     def _apply_operator(self, operators: list[str], values: list[float]) -> None:\n53:         if not operators:\n54:             return\n55: \n56:         operator = operators.pop()\n57:         if len(values) < 2:\n58:             raise ValueError(f\"not enough operands for operator {operator}\")\n59: \n60:         b = values.pop()\n61:         a = values.pop()\n62:         values.append(self.operators[operator](a, b))",
+            "sensitive": false,
+            "error": false,
+            "duration_ms": 1.4327729999763505
+          }
+        },
+        {
+          "seq": 5,
+          "kind": "model",
+          "payload": {
+            "content": "`_apply_operator` divides without checking for zero, so `10 / 0` crashes with a raw ZeroDivisionError. I'll raise a clear `ValueError` instead.",
+            "usage": {},
+            "context": {
+              "estimated_input_tokens": 2666,
+              "context_trimmed": false,
+              "estimate_scale": 1.0
+            }
+          }
+        },
+        {
+          "seq": 6,
+          "kind": "approval",
+          "payload": {
+            "actions": [
+              {
+                "name": "replace_text",
+                "args": {
+                  "path": "pkg/calculator.py",
+                  "old": "        b = values.pop()\n        a = values.pop()\n        values.append(self.operators[operator](a, b))",
+                  "new": "        b = values.pop()\n        a = values.pop()\n        if operator == \"/\" and b == 0:\n            raise ValueError(\"division by zero\")\n        values.append(self.operators[operator](a, b))"
+                },
+                "id": "c3",
+                "type": "tool_call",
+                "sensitive": false,
+                "diff": "--- pkg/calculator.py\n+++ pkg/calculator.py\n@@ -59,4 +59,6 @@\n \n         b = values.pop()\n         a = values.pop()\n+        if operator == \"/\" and b == 0:\n+            raise ValueError(\"division by zero\")\n         values.append(self.operators[operator](a, b))"
+              }
+            ]
+          }
+        },
+        {
+          "seq": 7,
+          "kind": "tool",
+          "payload": {
+            "name": "replace_text",
+            "args": {
+              "path": "pkg/calculator.py",
+              "old": "        b = values.pop()\n        a = values.pop()\n        values.append(self.operators[operator](a, b))",
+              "new": "        b = values.pop()\n        a = values.pop()\n        if operator == \"/\" and b == 0:\n            raise ValueError(\"division by zero\")\n        values.append(self.operators[operator](a, b))"
+            },
+            "output": "Wrote pkg/calculator.py",
+            "sensitive": false,
+            "error": false,
+            "duration_ms": 2.5276289999851542
+          }
+        },
+        {
+          "seq": 8,
+          "kind": "model",
+          "payload": {
+            "content": "Now a regression test that pins the new behavior and checks normal division still works.",
+            "usage": {},
+            "context": {
+              "estimated_input_tokens": 2896,
+              "context_trimmed": false,
+              "estimate_scale": 1.0
+            }
+          }
+        },
+        {
+          "seq": 9,
+          "kind": "approval",
+          "payload": {
+            "actions": [
+              {
+                "name": "write_file",
+                "args": {
+                  "path": "test_division.py",
+                  "content": "import pytest\nfrom pkg.calculator import Calculator\n\n\ndef test_division_by_zero_raises_clear_error():\n    with pytest.raises(ValueError, match=\"division by zero\"):\n        Calculator().evaluate(\"10 / 0\")\n\n\ndef test_regular_division_still_works():\n    assert Calculator().evaluate(\"10 / 4\") == 2.5\n"
+                },
+                "id": "c4",
+                "type": "tool_call",
+                "sensitive": false,
+                "diff": "--- test_division.py\n+++ test_division.py\n@@ -0,0 +1,11 @@\n+import pytest\n+from pkg.calculator import Calculator\n+\n+\n+def test_division_by_zero_raises_clear_error():\n+    with pytest.raises(ValueError, match=\"division by zero\"):\n+        Calculator().evaluate(\"10 / 0\")\n+\n+\n+def test_regular_division_still_works():\n+    assert Calculator().evaluate(\"10 / 4\") == 2.5\n"
+              }
+            ]
+          }
+        },
+        {
+          "seq": 10,
+          "kind": "tool",
+          "payload": {
+            "name": "write_file",
+            "args": {
+              "path": "test_division.py",
+              "content": "import pytest\nfrom pkg.calculator import Calculator\n\n\ndef test_division_by_zero_raises_clear_error():\n    with pytest.raises(ValueError, match=\"division by zero\"):\n        Calculator().evaluate(\"10 / 0\")\n\n\ndef test_regular_division_still_works():\n    assert Calculator().evaluate(\"10 / 4\") == 2.5\n"
+            },
+            "output": "Wrote test_division.py",
+            "sensitive": false,
+            "error": false,
+            "duration_ms": 1.607482999986587
+          }
+        },
+        {
+          "seq": 11,
+          "kind": "model",
+          "payload": {
+            "content": "Running the full test suite in the sandbox.",
+            "usage": {},
+            "context": {
+              "estimated_input_tokens": 3000,
+              "context_trimmed": true,
+              "estimate_scale": 1.0
+            }
+          }
+        },
+        {
+          "seq": 12,
+          "kind": "approval",
+          "payload": {
+            "actions": [
+              {
+                "name": "run_tests",
+                "args": {
+                  "target": "."
+                },
+                "id": "c5",
+                "type": "tool_call",
+                "sensitive": false
+              }
+            ]
+          }
+        },
+        {
+          "seq": 13,
+          "kind": "tool",
+          "payload": {
+            "name": "run_tests",
+            "args": {
+              "target": "."
+            },
+            "output": "{\"exit_code\": 0, \"output\": \"...........                                                              [100%]\\n11 passed in 0.01s\\n\", \"truncated\": false, \"privacy_notice\": \"Verification covered a filtered copy. Protected files were omitted except exact inputs approved for this operation.\"}",
+            "sensitive": false,
+            "error": false,
+            "duration_ms": 248.0461049999576
+          }
+        },
+        {
+          "seq": 14,
+          "kind": "model",
+          "payload": {
+            "content": "Fixed division by zero in `pkg/calculator.py`: `_apply_operator` now raises `ValueError(\"division by zero\")` instead of crashing.\n\n- Added `test_division.py`: a regression test plus a check that normal division still works.\n- Ran the whole suite in the sandbox: all 11 tests passed.",
+            "usage": {},
+            "context": {
+              "estimated_input_tokens": 2385,
+              "context_trimmed": true,
+              "estimate_scale": 1.0
+            }
+          }
+        },
+        {
+          "seq": 15,
+          "kind": "metrics",
+          "payload": {
+            "steps": 6,
+            "tokens": 0
+          }
+        }
+      ],
+      "tree_after": {
+        ".": {
+          "directory": ".",
+          "entries": [
+            {
+              "name": "pkg",
+              "path": "pkg",
+              "kind": "directory",
+              "protected": false,
+              "reason": "Source is scanned before access"
+            },
+            {
+              "name": ".env",
+              "path": ".env",
+              "kind": "file",
+              "protected": true,
+              "reason": "Credentials or private configuration"
+            },
+            {
+              "name": "main.py",
+              "path": "main.py",
+              "kind": "file",
+              "protected": false,
+              "reason": "Source is scanned before access"
+            },
+            {
+              "name": "pytest.ini",
+              "path": "pytest.ini",
+              "kind": "file",
+              "protected": false,
+              "reason": "Source is scanned before access"
+            },
+            {
+              "name": "test.py",
+              "path": "test.py",
+              "kind": "file",
+              "protected": false,
+              "reason": "Source is scanned before access"
+            },
+            {
+              "name": "test_division.py",
+              "path": "test_division.py",
+              "kind": "file",
+              "protected": false,
+              "reason": "Source is scanned before access"
+            }
+          ],
+          "total": 6,
+          "has_more": false
+        },
+        "pkg": {
+          "directory": "pkg",
+          "entries": [
+            {
+              "name": "calculator.py",
+              "path": "pkg/calculator.py",
+              "kind": "file",
+              "protected": false,
+              "reason": "Source is scanned before access"
+            },
+            {
+              "name": "render.py",
+              "path": "pkg/render.py",
+              "kind": "file",
+              "protected": false,
+              "reason": "Source is scanned before access"
+            }
+          ],
+          "total": 2,
+          "has_more": false
+        }
+      }
+    },
+    {
+      "id": "explain",
+      "prompt": "Explain how the calculator evaluates an expression",
+      "run": {
+        "id": "4e08a8483d4d4375b9879a7d7e4d1e82",
+        "prompt": "Explain how the calculator evaluates an expression",
+        "context": {
+          "provider": "ollama",
+          "model": "qwen3.5:4b",
+          "workspace": "/workspaces/Calculator",
+          "host_project": null,
+          "base_url": null,
+          "ollama_base_url": "http://localhost:11434"
+        },
+        "status": "completed",
+        "result": "`Calculator.evaluate` uses a two-stack version of the **shunting-yard** algorithm:\n\n1. The expression is split on spaces into tokens (`\"3 * 4 + 5\"` gives five tokens).\n2. Numbers go onto a `values` stack as floats.\n3. Before an operator is pushed, any operator already on the stack with equal or higher precedence (`*` and `/` are 2, `+` and `-` are 1) is applied first by `_apply_operator`, which pops two values and pushes the result.\n4. At the end the remaining operators are applied; exactly one value must be left, otherwise it raises `ValueError(\"invalid expression\")`.\n\nTokens must be space-separated, and there is no support for parentheses or unary minus. I didn't change any files.",
+        "error": "",
+        "created": 1796694245.9679177,
+        "sensitive": false,
+        "active_seconds": 0.2291703840000423,
+        "undone": false,
+        "changes": [],
+        "undoable": false
+      },
+      "events": [
+        {
+          "seq": 1,
+          "kind": "model",
+          "payload": {
+            "content": "",
+            "usage": {},
+            "context": {
+              "estimated_input_tokens": 1770,
+              "context_trimmed": false,
+              "estimate_scale": 1.0
+            }
+          }
+        },
+        {
+          "seq": 2,
+          "kind": "tool",
+          "payload": {
+            "name": "list_files",
+            "args": {
+              "directory": "pkg"
+            },
+            "output": "calculator.py\nrender.py",
+            "sensitive": false,
+            "error": false,
+            "duration_ms": 2.856517999987318
+          }
+        },
+        {
+          "seq": 3,
+          "kind": "model",
+          "payload": {
+            "content": "",
+            "usage": {},
+            "context": {
+              "estimated_input_tokens": 1840,
+              "context_trimmed": false,
+              "estimate_scale": 1.0
+            }
+          }
+        },
+        {
+          "seq": 4,
+          "kind": "tool",
+          "payload": {
+            "name": "read_file",
+            "args": {
+              "path": "pkg/calculator.py"
+            },
+            "output": "1: \n2: from collections.abc import Callable\n3: \n4: class Calculator:\n5:     def __init__(self) -> None:\n6:         self.operators: dict[str, Callable[[float, float], float]] = {\n7:             \"+\": lambda a, b: a + b,\n8:             \"-\": lambda a, b: a - b,\n9:             \"*\": lambda a, b: a * b,\n10:             \"/\": lambda a, b: a / b,\n11:         }\n12:         self.precedence: dict[str, int] = {\n13:             \"+\": 1,\n14:             \"-\": 1,\n15:             \"*\": 2,\n16:             \"/\": 2,\n17:         }\n18: \n19:     def evaluate(self, expression: str) -> float | None:\n20:         if not expression or expression.isspace():\n21:             return None\n22:         tokens = expression.strip().split()\n23:         return self._evaluate_infix(tokens)\n24: \n25:     def _evaluate_infix(self, tokens: list[str]) -> float:\n26:         values: list[float] = []\n27:         operators: list[str] = []\n28: \n29:         for token in tokens:\n30:             if token in self.operators:\n31:                 while (\n32:                     operators\n33:                     and operators[-1] in self.operators\n34:                     and self.precedence[operators[-1]] >= self.precedence[token]\n35:                 ):\n36:                     self._apply_operator(operators, values)\n37:                 operators.append(token)\n38:             else:\n39:                 try:\n40:                     values.append(float(token))\n41:                 except ValueError:\n42:                     raise ValueError(f\"invalid token: {token}\")\n43: \n44:         while operators:\n45:             self._apply_operator(operators, values)\n46: \n47:         if len(values) != 1:\n48:             raise ValueError(\"invalid expression\")\n49: \n50:         return values[0]\n51: \n52:     def _apply_operator(self, operators: list[str], values: list[float]) -> None:\n53:         if not operators:\n54:             return\n55: \n56:         operator = operators.pop()\n57:         if len(values) < 2:\n58:             raise ValueError(f\"not enough operands for operator {operator}\")\n59: \n60:         b = values.pop()\n61:         a = values.pop()\n62:         values.append(self.operators[operator](a, b))",
+            "sensitive": false,
+            "error": false,
+            "duration_ms": 3.427185000020927
+          }
+        },
+        {
+          "seq": 5,
+          "kind": "model",
+          "payload": {
+            "content": "",
+            "usage": {},
+            "context": {
+              "estimated_input_tokens": 2625,
+              "context_trimmed": false,
+              "estimate_scale": 1.0
+            }
+          }
+        },
+        {
+          "seq": 6,
+          "kind": "tool",
+          "payload": {
+            "name": "search",
+            "args": {
+              "query": "precedence"
+            },
+            "output": "pkg/calculator.py:12:        self.precedence: dict[str, int] = {\npkg/calculator.py:34:                    and self.precedence[operators[-1]] >= self.precedence[token]",
+            "sensitive": false,
+            "error": false,
+            "duration_ms": 6.46398400004955
+          }
+        },
+        {
+          "seq": 7,
+          "kind": "model",
+          "payload": {
+            "content": "`Calculator.evaluate` uses a two-stack version of the **shunting-yard** algorithm:\n\n1. The expression is split on spaces into tokens (`\"3 * 4 + 5\"` gives five tokens).\n2. Numbers go onto a `values` stack as floats.\n3. Before an operator is pushed, any operator already on the stack with equal or higher precedence (`*` and `/` are 2, `+` and `-` are 1) is applied first by `_apply_operator`, which pops two values and pushes the result.\n4. At the end the remaining operators are applied; exactly one value must be left, otherwise it raises `ValueError(\"invalid expression\")`.\n\nTokens must be space-separated, and there is no support for parentheses or unary minus. I didn't change any files.",
+            "usage": {},
+            "context": {
+              "estimated_input_tokens": 2742,
+              "context_trimmed": false,
+              "estimate_scale": 1.0
+            }
+          }
+        },
+        {
+          "seq": 8,
+          "kind": "metrics",
+          "payload": {
+            "steps": 4,
+            "tokens": 0
+          }
+        }
+      ],
+      "tree_after": {
+        ".": {
+          "directory": ".",
+          "entries": [
+            {
+              "name": "pkg",
+              "path": "pkg",
+              "kind": "directory",
+              "protected": false,
+              "reason": "Source is scanned before access"
+            },
+            {
+              "name": ".env",
+              "path": ".env",
+              "kind": "file",
+              "protected": true,
+              "reason": "Credentials or private configuration"
+            },
+            {
+              "name": "main.py",
+              "path": "main.py",
+              "kind": "file",
+              "protected": false,
+              "reason": "Source is scanned before access"
+            },
+            {
+              "name": "pytest.ini",
+              "path": "pytest.ini",
+              "kind": "file",
+              "protected": false,
+              "reason": "Source is scanned before access"
+            },
+            {
+              "name": "test.py",
+              "path": "test.py",
+              "kind": "file",
+              "protected": false,
+              "reason": "Source is scanned before access"
+            }
+          ],
+          "total": 5,
+          "has_more": false
+        },
+        "pkg": {
+          "directory": "pkg",
+          "entries": [
+            {
+              "name": "calculator.py",
+              "path": "pkg/calculator.py",
+              "kind": "file",
+              "protected": false,
+              "reason": "Source is scanned before access"
+            },
+            {
+              "name": "render.py",
+              "path": "pkg/render.py",
+              "kind": "file",
+              "protected": false,
+              "reason": "Source is scanned before access"
+            }
+          ],
+          "total": 2,
+          "has_more": false
+        }
+      }
+    },
+    {
+      "id": "protected",
+      "prompt": "Is debug mode turned on in the .env file?",
+      "run": {
+        "id": "e3c045d4c15147b2a6ecec5aada63b23",
+        "prompt": "Is debug mode turned on in the .env file?",
+        "context": {
+          "provider": "ollama",
+          "model": "qwen3.5:4b",
+          "workspace": "/workspaces/Calculator",
+          "host_project": null,
+          "base_url": null,
+          "ollama_base_url": "http://localhost:11434"
+        },
+        "status": "completed",
+        "result": "Yes. `.env` sets `DEBUG=true`, so debug mode is on. I only read the file for this one operation, and Codi drops its contents from saved history when the task ends.",
+        "error": "",
+        "created": 1796694246.2244015,
+        "sensitive": true,
+        "active_seconds": 0.11348446599998852,
+        "undone": false,
+        "changes": [],
+        "undoable": false
+      },
+      "events": [
+        {
+          "seq": 1,
+          "kind": "model",
+          "payload": {
+            "content": "`.env` is a protected file, so I need your permission to read it once.",
+            "usage": {},
+            "context": {
+              "estimated_input_tokens": 1767,
+              "context_trimmed": false,
+              "estimate_scale": 1.0
+            }
+          }
+        },
+        {
+          "seq": 2,
+          "kind": "privacy",
+          "payload": {
+            "sensitive": true
+          }
+        },
+        {
+          "seq": 3,
+          "kind": "approval",
+          "payload": {
+            "actions": [
+              {
+                "name": "read_file",
+                "args": {
+                  "path": ".env"
+                },
+                "id": "c11",
+                "type": "tool_call",
+                "sensitive": true,
+                "access": [
+                  {
+                    "path": ".env",
+                    "reason": "Credentials or private configuration"
+                  }
+                ],
+                "privacy_notice": "Only this exact operation is allowed. Approved content may enter the selected model. No lasting file access is granted."
+              }
+            ]
+          }
+        },
+        {
+          "seq": 4,
+          "kind": "tool",
+          "payload": {
+            "name": "read_file",
+            "args": {
+              "protected": true
+            },
+            "output": "[Protected operation; output omitted from history]",
+            "sensitive": true,
+            "error": false,
+            "duration_ms": 2.368794999995316
+          }
+        }
+      ],
+      "tree_after": {
+        ".": {
+          "directory": ".",
+          "entries": [
+            {
+              "name": "pkg",
+              "path": "pkg",
+              "kind": "directory",
+              "protected": false,
+              "reason": "Source is scanned before access"
+            },
+            {
+              "name": ".env",
+              "path": ".env",
+              "kind": "file",
+              "protected": true,
+              "reason": "Credentials or private configuration"
+            },
+            {
+              "name": "main.py",
+              "path": "main.py",
+              "kind": "file",
+              "protected": false,
+              "reason": "Source is scanned before access"
+            },
+            {
+              "name": "pytest.ini",
+              "path": "pytest.ini",
+              "kind": "file",
+              "protected": false,
+              "reason": "Source is scanned before access"
+            },
+            {
+              "name": "test.py",
+              "path": "test.py",
+              "kind": "file",
+              "protected": false,
+              "reason": "Source is scanned before access"
+            }
+          ],
+          "total": 5,
+          "has_more": false
+        },
+        "pkg": {
+          "directory": "pkg",
+          "entries": [
+            {
+              "name": "calculator.py",
+              "path": "pkg/calculator.py",
+              "kind": "file",
+              "protected": false,
+              "reason": "Source is scanned before access"
+            },
+            {
+              "name": "render.py",
+              "path": "pkg/render.py",
+              "kind": "file",
+              "protected": false,
+              "reason": "Source is scanned before access"
+            }
+          ],
+          "total": 2,
+          "has_more": false
+        }
+      }
+    }
+  ],
+  "config": {
+    "provider": "ollama",
+    "model": "qwen3.5:4b",
+    "workspace": "/workspaces/Calculator",
+    "host_project": null,
+    "base_url": null,
+    "ollama_base_url": "http://localhost:11434",
+    "api_version": 1,
+    "edition": "simple",
+    "models": {
+      "ollama": "qwen3.5:4b",
+      "openai": "",
+      "gemini": ""
+    },
+    "has_api_key": {
+      "gemini": false,
+      "openai": false
+    },
+    "recent_workspaces": [],
+    "locked": false,
+    "active_task": false,
+    "desktop_available": false,
+    "max_steps": 20,
+    "notice": ""
+  },
+  "tree_before": {
+    ".": {
+      "directory": ".",
+      "entries": [
+        {
+          "name": "pkg",
+          "path": "pkg",
+          "kind": "directory",
+          "protected": false,
+          "reason": "Source is scanned before access"
+        },
+        {
+          "name": ".env",
+          "path": ".env",
+          "kind": "file",
+          "protected": true,
+          "reason": "Credentials or private configuration"
+        },
+        {
+          "name": "main.py",
+          "path": "main.py",
+          "kind": "file",
+          "protected": false,
+          "reason": "Source is scanned before access"
+        },
+        {
+          "name": "pytest.ini",
+          "path": "pytest.ini",
+          "kind": "file",
+          "protected": false,
+          "reason": "Source is scanned before access"
+        },
+        {
+          "name": "test.py",
+          "path": "test.py",
+          "kind": "file",
+          "protected": false,
+          "reason": "Source is scanned before access"
+        }
+      ],
+      "total": 5,
+      "has_more": false
+    },
+    "pkg": {
+      "directory": "pkg",
+      "entries": [
+        {
+          "name": "calculator.py",
+          "path": "pkg/calculator.py",
+          "kind": "file",
+          "protected": false,
+          "reason": "Source is scanned before access"
+        },
+        {
+          "name": "render.py",
+          "path": "pkg/render.py",
+          "kind": "file",
+          "protected": false,
+          "reason": "Source is scanned before access"
+        }
+      ],
+      "total": 2,
+      "has_more": false
+    }
+  }
+}

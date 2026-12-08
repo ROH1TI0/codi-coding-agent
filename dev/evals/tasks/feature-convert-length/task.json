@@ -1,0 +1,8 @@
+{
+  "id": "feature-convert-length",
+  "category": "feature",
+  "prompt": "Implement convert_length(value, from_unit, to_unit) in units/length.py for 'm', 'km', 'mi' and 'ft' (1 mi = 1609.344 m, 1 ft = 0.3048 m). Unit names are case-insensitive. Raise ValueError for unknown units.",
+  "editable": [
+    "units/length.py"
+  ]
+}

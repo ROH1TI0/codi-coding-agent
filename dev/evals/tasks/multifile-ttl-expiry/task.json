@@ -1,0 +1,8 @@
+{
+  "id": "multifile-ttl-expiry",
+  "category": "multifile",
+  "prompt": "TTLCache returns nothing right after set() but returns stale values once they should have expired. Fix the expiry logic in the ttlcache package.",
+  "editable": [
+    "ttlcache/*.py"
+  ]
+}

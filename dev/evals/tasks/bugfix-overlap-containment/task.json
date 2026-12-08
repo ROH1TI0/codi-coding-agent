@@ -1,0 +1,8 @@
+{
+  "id": "bugfix-overlap-containment",
+  "category": "bugfix",
+  "prompt": "Double-booked appointments slip through because overlaps() in schedule.py misses some overlapping intervals. Intervals are half-open, so back-to-back appointments do not overlap. Fix it.",
+  "editable": [
+    "schedule.py"
+  ]
+}

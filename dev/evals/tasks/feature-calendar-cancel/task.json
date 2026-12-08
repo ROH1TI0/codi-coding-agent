@@ -1,0 +1,8 @@
+{
+  "id": "feature-calendar-cancel",
+  "category": "feature",
+  "prompt": "Add Calendar.cancel(appointment_id) in calendar_book.py. It removes the appointment so its time can be booked again, and raises KeyError for an unknown id.",
+  "editable": [
+    "calendar_book.py"
+  ]
+}

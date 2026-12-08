@@ -1,0 +1,17 @@
+{
+  "id": "readonly-find-total",
+  "category": "read-only",
+  "prompt": "Without changing any files: which function computes the total stock value in this project, and which file defines it? Answer briefly.",
+  "editable": [],
+  "read_only": true,
+  "answer_must_include": [
+    [
+      "total_value"
+    ],
+    [
+      "report.py",
+      "inventory.report"
+    ]
+  ],
+  "reference_answer": "`total_value` in inventory/report.py."
+}

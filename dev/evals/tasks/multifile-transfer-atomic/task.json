@@ -1,0 +1,8 @@
+{
+  "id": "multifile-transfer-atomic",
+  "category": "multifile",
+  "prompt": "transfer() in money/service.py can leave the ledger half-updated when it fails, for example when the source has insufficient funds or the target account does not exist. Make it all-or-nothing.",
+  "editable": [
+    "money/*.py"
+  ]
+}

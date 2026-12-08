@@ -1,0 +1,8 @@
+{
+  "id": "bugfix-lru-refresh",
+  "category": "bugfix",
+  "prompt": "Reading a key from LRUCache should mark it as recently used, but the cache still evicts it next. Fix lru.py.",
+  "editable": [
+    "lru.py"
+  ]
+}

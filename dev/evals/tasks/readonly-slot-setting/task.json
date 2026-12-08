@@ -1,0 +1,20 @@
+{
+  "id": "readonly-slot-setting",
+  "category": "read-only",
+  "prompt": "Without changing any files: which setting controls the appointment slot length, which file defines it, and what is its value?",
+  "editable": [],
+  "read_only": true,
+  "answer_must_include": [
+    [
+      "SLOT_MINUTES"
+    ],
+    [
+      "config.py",
+      "clinic.config"
+    ],
+    [
+      "30"
+    ]
+  ],
+  "reference_answer": "SLOT_MINUTES in clinic/config.py, set to 30 minutes."
+}

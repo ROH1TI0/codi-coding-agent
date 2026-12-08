@@ -1,0 +1,8 @@
+{
+  "id": "bugfix-mutable-default",
+  "category": "bugfix",
+  "prompt": "Calling add_tag('a') and then add_tag('b') returns ['a', 'b'] the second time. Each call must return a new list and never modify the list passed in. Fix tags.py.",
+  "editable": [
+    "tags.py"
+  ]
+}

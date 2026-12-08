@@ -1,0 +1,8 @@
+{
+  "id": "tests-wallet",
+  "category": "write-tests",
+  "prompt": "Write pytest tests for Wallet in tests/test_wallet.py: deposits, withdrawals, withdrawing the exact full balance, overdrafts and non-positive amounts. Do not change wallet.py.",
+  "editable": [
+    "tests/*.py"
+  ]
+}

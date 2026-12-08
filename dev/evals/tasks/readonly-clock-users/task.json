@@ -1,0 +1,15 @@
+{
+  "id": "readonly-clock-users",
+  "category": "read-only",
+  "prompt": "Without changing any files: which module in the ttlcache package uses the Clock class from clock.py?",
+  "editable": [],
+  "read_only": true,
+  "answer_must_include": [
+    [
+      "cache.py",
+      "ttlcache.cache",
+      "TTLCache"
+    ]
+  ],
+  "reference_answer": "ttlcache/cache.py (TTLCache defaults to Clock())."
+}

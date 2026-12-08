@@ -1,0 +1,9 @@
+{
+  "id": "refactor-email-validator",
+  "category": "refactor",
+  "prompt": "The email check is copy-pasted three times in users.py. Extract it into a function is_valid_email(email) in a new module validators.py and use it in all three places. Behavior must not change.",
+  "editable": [
+    "users.py",
+    "validators.py"
+  ]
+}

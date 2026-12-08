@@ -1,0 +1,8 @@
+{
+  "id": "bugfix-parse-bool-case",
+  "category": "bugfix",
+  "prompt": "parse_bool('False') raises ValueError. Parsing should be case-insensitive. Fix env.py.",
+  "editable": [
+    "env.py"
+  ]
+}
